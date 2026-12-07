@@ -1,4 +1,4 @@
-from flask import Flask, render_template_string, request
+from flask import Flask, render_template_string, request, jsonify, redirect
 
 app = Flask(__name__)
 
@@ -78,6 +78,10 @@ def delete_student(id):
 @app.route('/count_students')
 def count_students():
     return f"Number of Students: {len(students)}"
+
+@app.route('/api/students')
+def api_students():
+    return jsonify(students)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
